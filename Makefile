@@ -6,7 +6,7 @@
 #    By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/29 14:26:15 by ramarque          #+#    #+#              #
-#    Updated: 2026/10/29 14:35:38 by ramarque         ###   ########.fr        #
+#    Updated: 2026/12/10 18:25:35 by ramarque         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,29 +16,49 @@ HEADER = ./includes/
 CC = cc
 FLAGS = -Wall -Werror -Wextra
 OPTIONS = -c -I $(HEADER)
-SRC = $(PATH_SRC)isalpha.c \
-	$(PATH_SRC)isdigit.c \
-	$(PATH_SRC)isalnum.c \
-	$(PATH_SRC)isascii.c \
-	$(PATH_SRC)isprint.c \
-	$(PATH_SRC)strlen.c \
-	$(PATH_SRC)memset.c \
-	$(PATH_SRC)bzero.c \
-	$(PATH_SRC)memcpy.c \
-	$(PATH_SRC)memmove.c \
-	$(PATH_SRC)strlcpy.c \
-	$(PATH_SRC)strlcat.c \
-	$(PATH_SRC)toupper.c \
-	$(PATH_SRC)tolower.c \
-	$(PATH_SRC)strchr.c \
-	$(PATH_SRC)strrchr.c \
-	$(PATH_SRC)strncmp.c \
-	$(PATH_SRC)memchr.c \
-	$(PATH_SRC)memcmp.c \
-	$(PATH_SRC)strnstr.c \
-	$(PATH_SRC)atoi.c \
-	$(PATH_SRC)calloc.c \
-	$(PATH_SRC)strdup.c
+SRC = ft_atoi.c \
+ft_bzero.c \
+ft_calloc.c \
+ft_isalnum.c \
+ft_isalpha.c \
+ft_isascii.c \
+ft_isdigit.c \
+ft_isprint.c \
+ft_itoa.c \
+ft_lstadd_back.c \
+ft_lstadd_front.c \
+ft_lstclear.c \
+ft_lstdelone.c \
+ft_lstiter.c \
+ft_lstlast.c \
+ft_lstmap.c \
+ft_lstnew.c \
+ft_lstsize.c \
+ft_memchr.c \
+ft_memcmp.c \
+ft_memcpy.c \
+ft_memmove.c \
+ft_memset.c \
+ft_putchar_fd.c \
+ft_putendl_fd.c \
+ft_putnbr_fd.c \
+ft_putstr_fd.c \
+ft_split.c \
+ft_strchr.c \
+ft_strdup.c \
+ft_striteri.c \
+ft_strjoin.c \
+ft_strlcat.c \
+ft_strlcpy.c \
+ft_strlen.c \
+ft_strmapi.c \
+ft_strncmp.c \
+ft_strnstr.c \
+ft_strrchr.c \
+ft_strtrim.c \
+ft_substr.c \
+ft_tlower.c \
+ft_toupper.c
 OBJ = $(SRC:.c=.o)
 
 all: $(NAME)

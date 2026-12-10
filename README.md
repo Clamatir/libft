@@ -1,3 +1,4 @@
+This project has been created as part of the 42 curriculum by ramaque.
 ## Description 
 section that clearly presents the project, including its goal and a
 brief overview.

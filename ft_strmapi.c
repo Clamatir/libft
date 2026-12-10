@@ -1,34 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   atoi_ft.c                                          :+:      :+:    :+:   */
+/*   ft_strmapi.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 12:53:55 by ramarque          #+#    #+#             */
-/*   Updated: 2026/10/29 12:54:07 by ramarque         ###   ########.fr       */
+/*   Created: 2026/12/10 18:03:02 by ramarque          #+#    #+#             */
+/*   Updated: 2026/12/10 18:03:02 by ramarque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	atoi(const char *str)
+char *ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {
-	int	sign;
-	int	result;
+    char	*result;
+    size_t	i;
 
-	sign = 1;
-	result = 0;
-	while (*str == ' ' || (*str >= '\t' && *str <= '\r'))
-		str++;
-	if (*str == '-' || *str == '+')
-	{
-		if (*str == '-')
-			sign = -1;
-		str++;
-	}
-	while (*str >= '0' && *str <= '9')
-	{
-		result = result * 10 + (*str - '0');
-		str++;
-	}
-	return (result * sign);
+    if (!s || !f)
+        return (NULL);
+    result = (char *) malloc((ft_strlen(s) + 1) * sizeof(char));
+    if (!result)
+        return (NULL);
+    i = 0;
+    while (s[i])
+    {
+        result[i] = f(i, s[i]);
+        i++;
+    }
+    result[i] = '\0';
+    return (result);
 }

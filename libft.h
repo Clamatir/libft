@@ -6,7 +6,7 @@
 /*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:21:35 by ramarque          #+#    #+#             */
-/*   Updated: 2026/10/29 14:32:55 by ramarque         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:06:57 by ramarque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,5 +36,12 @@ char	*strrchr(const char *s, int c);
 char	*ft_strdup(char *src);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 void	*calloc_ft(unsigned int nmemb, unsigned int size);
+
+typedef struct  s_list
+{
+    void			*content;
+    struct s_list	*next;
+}	            t_list;
+
 
 #endif
