@@ -1,21 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bzero_ft.c                                         :+:      :+:    :+:   */
+/*   ft_bzero.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:54:13 by ramarque          #+#    #+#             */
-/*   Updated: 2026/10/29 12:54:26 by ramarque         ###   ########.fr       */
+/*   Updated: 2026/12/11 00:06:43 by ramarque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	bzero(void *s, unsigned int n)
-{
-	unsigned char	*p;
+#include "libft.h"
 
-	p = (unsigned char *) s;
-	while (n--)
-		*p++ = 0;
-	return (0);
+void	ft_bzero(void *s, size_t n)
+{
+	ft_memset(s, 0, n);
 }

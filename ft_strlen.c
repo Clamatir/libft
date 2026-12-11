@@ -1,21 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   strlen_ft.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 12:57:18 by ramarque          #+#    #+#             */
-/*   Updated: 2026/10/29 12:57:19 by ramarque         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   ft_strlen.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: ramarque <ramarque@student.42lisboa.com>  #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/29 12:57:18 by ramarque         #+#    #+#              */
+/*   Updated: 2026/12/10 23:41:19 by ramarque        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	strlen(const char *s)
+#include "libft.h"
+
+size_t	ft_strlen(const char *s)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
-	while (s[i++])
-		;
+	while (s[i])
+		i++;
 	return (i);
 }

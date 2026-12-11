@@ -6,11 +6,13 @@
 /*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:03:48 by ramarque          #+#    #+#             */
-/*   Updated: 2026/12/10 18:03:48 by ramarque         ###   ########.fr       */
+/*   Updated: 2026/12/11 00:00:53 by ramarque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-void ft_putchar_fd(char c, int fd)
+#include <unistd.h>
+
+void	ft_putchar_fd(char c, int fd)
 {
-    write(fd, &c, 1);
+	write(fd, &c, 1);
 }

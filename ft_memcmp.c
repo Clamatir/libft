@@ -1,19 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   memcmp_ft.c                                        :+:      :+:    :+:   */
+/*   ft_memcmp.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:54:50 by ramarque          #+#    #+#             */
-/*   Updated: 2026/10/29 12:55:28 by ramarque         ###   ########.fr       */
+/*   Updated: 2026/12/11 00:00:38 by ramarque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-memcmp(const void *s1, const void *s2, unsigned int n)
+#include <stdlib.h>
+
+int	ft_memcmp(const void *s1, const void *s2, size_t n)
 {
-	const unsigned char	*p1 = (const unsigned char *)s1;
-	const unsigned char	*p2 = (const unsigned char *)s2;
+	const unsigned char	*p1 = (const unsigned char *) s1;
+	const unsigned char	*p2 = (const unsigned char *) s2;
 
 	while (n--)
 	{

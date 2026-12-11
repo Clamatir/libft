@@ -1,27 +1,34 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   strlcpy_ft.c                                       :+:      :+:    :+:   */
+/*   ft_strlcpy.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:56:40 by ramarque          #+#    #+#             */
-/*   Updated: 2026/10/29 12:56:43 by ramarque         ###   ########.fr       */
+/*   Updated: 2026/12/11 02:15:10 by ramarque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-char	*strlcpy(char *dst, const char *src, unsigned int dstsize)
-{
-	unsigned int	i;
+#include "libft.h"
 
-	if (dstsize == 0)
-		return (strlen(src));
+size_t	ft_strlcpy(char *dst, const char *src, size_t destsize)
+{
+	size_t	i;
+
+	if (dst == NULL || src == NULL)
+		return (0);
 	i = 0;
-	while (src[i] && i < dstsize - 1)
+	if (destsize > 0)
 	{
-		dst[i] = src[i];
-		i++;
+		while (src[i] != '\0' && i < destsize - 1)
+		{
+			dst[i] = src[i];
+			i++;
+		}
+		dst[i] = '\0';
 	}
-	dst[i] = '\0';
-	return (strlen(src));
+	while (src[i] != '\0')
+		i++;
+	return (i);
 }

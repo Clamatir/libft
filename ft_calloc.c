@@ -1,23 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   calloc_ft.c                                        :+:      :+:    :+:   */
+/*   ft_calloc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 13:57:05 by ramarque          #+#    #+#             */
-/*   Updated: 2026/10/29 14:06:25 by ramarque         ###   ########.fr       */
+/*   Updated: 2026/12/11 00:52:10 by ramarque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <limits.h>
-#include <stdlib.h>
+#include "libft.h"
 
-void	*calloc_ft(unsigned int	nmemb, unsigned int size)
+void	*ft_calloc(size_t nmemb, size_t size)
 {
-	if (nmemb == 0 || size == 0)
+	void	*ptr;
+
+	if (nmemb != 0 && size > (size_t) - 1 / nmemb)
 		return (NULL);
-	if (nmemb > UINT_MAX / size)
+	ptr = malloc(nmemb * size);
+	if (!ptr)
 		return (NULL);
-	return (malloc(nmemb * size));
+	ft_bzero(ptr, nmemb * size);
+	return (ptr);
 }

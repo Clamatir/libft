@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   memchr_ft.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 12:54:48 by ramarque          #+#    #+#             */
-/*   Updated: 2026/10/29 12:56:13 by ramarque         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   ft_memchr.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: ramarque <ramarque@student.42lisboa.com>  #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/29 12:54:48 by ramarque         #+#    #+#              */
+/*   Updated: 2026/12/10 22:43:45 by ramarque        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 
-void *memchr(const void * s, int c, unsigned int n)
+void	*ft_memchr(const void *s, int c, size_t n)
 {
 	const unsigned char	*p = (const unsigned char *) s;
 

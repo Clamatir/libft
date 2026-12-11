@@ -1,33 +1,35 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   strdup_ft.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 14:04:46 by ramarque          #+#    #+#             */
-/*   Updated: 2026/10/29 14:06:09 by ramarque         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   ft_strdup.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: ramarque <ramarque@student.42lisboa.com>  #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/29 14:04:46 by ramarque         #+#    #+#              */
+/*   Updated: 2026/12/10 23:01:46 by ramarque        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 
-char	*ft_strdup(char *src)
+char	*ft_strdup(const char *s)
 {
-	int		len;
+	size_t	len;
 	char	*dup;
+	size_t	i;
 
 	len = 0;
-	while (src[len++] != '\0')
-		;
+	while (s[len])
+		len++;
 	dup = (char *) malloc((len + 1) * sizeof(char));
-	if (dup == NULL)
+	if (!dup)
 		return (NULL);
-	dup[len] = '\0';
-	while (len > 0)
+	i = 0;
+	while (i < len)
 	{
-		--len;
-		dup[len] = src[len];
+		dup[i] = s[i];
+		i++;
 	}
+	dup[i] = '\0';
 	return (dup);
 }

@@ -1,21 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   memset_ft.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 12:54:58 by ramarque          #+#    #+#             */
-/*   Updated: 2026/10/29 12:55:10 by ramarque         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   ft_memset.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: ramarque <ramarque@student.42lisboa.com>  #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/29 12:54:58 by ramarque         #+#    #+#              */
+/*   Updated: 2026/12/10 22:59:45 by ramarque        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-void	*memset(void *b, int c, unsigned int len)
+#include "libft.h"
+
+void	*ft_memset(void *s, int c, size_t n)
 {
 	unsigned char	*p;
 
-	p = (unsigned char *)b;
-	while (len--)
-		*p++ = (unsigned char)c;
-	return (b);
+	p = (unsigned char *) s;
+	while (n--)
+		*p++ = (unsigned char) c;
+	return (s);
 }

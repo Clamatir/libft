@@ -1,30 +1,33 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   strlcat_ft.c                                       :+:      :+:    :+:   */
+/*   ft_strlcat.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:56:28 by ramarque          #+#    #+#             */
-/*   Updated: 2026/10/29 12:56:36 by ramarque         ###   ########.fr       */
+/*   Updated: 2026/12/11 00:41:24 by ramarque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-char *strlcat(char *dst, const char *src, unsigned int dstsize)
-{
-	unsigned int	i;
-	unsigned int	j;
+#include "libft.h"
 
+size_t	ft_strlcat(char *dst, const char *src, size_t size)
+{
+	size_t	dst_len;
+	size_t	src_len;
+	size_t	i;
+
+	dst_len = ft_strlen(dst);
+	src_len = ft_strlen(src);
+	if (size <= dst_len)
+		return (size + src_len);
 	i = 0;
-	while (dst[i] && i < dstsize)
-		i++;
-	j = 0;
-	while (src[j] && i + j + 1 < dstsize)
+	while (src[i] && dst_len + i < size - 1)
 	{
-		dst[i + j] = src[j];
-		j++;
+		dst[dst_len + i] = src[i];
+		i++;
 	}
-	if (i < dstsize)
-		dst[i + j] = '\0';
-	return (i + strlen(src));
+	dst[dst_len + i] = '\0';
+	return (dst_len + src_len);
 }
