@@ -6,7 +6,7 @@
 /*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:53:55 by ramarque          #+#    #+#             */
-/*   Updated: 2026/12/10 23:58:32 by ramarque         ###   ########.fr       */
+/*   Updated: 2026/12/11 03:31:44 by ramarque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	ft_atoi(const char *nptr)
 {
-	int	sign;
-	int	result;
+	int		sign;
+	long	result;
 
 	sign = 1;
 	result = 0;

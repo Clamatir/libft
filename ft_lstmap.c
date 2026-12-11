@@ -6,30 +6,37 @@
 /*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:10:07 by ramarque          #+#    #+#             */
-/*   Updated: 2026/12/11 00:00:05 by ramarque         ###   ########.fr       */
+/*   Updated: 2026/12/11 03:55:36 by ramarque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
+t_list	*ft_lstmap(t_list *l, void *(*f)(void *), void (*del)(void *))
 {
-	t_list	*new_list;
+	t_list	*head;
+	t_list	**tail;
 	t_list	*new_node;
+	void	*new_content;
 
-	if (!lst || !f)
+	if (!f)
 		return (NULL);
-	new_list = NULL;
+	head = NULL;
+	tail = &head;
 	while (lst)
 	{
-		new_node = ft_lstnew(f(lst->content));
+		new_content = f(lst->content);
+		new_node = ft_lstnew(new_content);
 		if (!new_node)
 		{
-			ft_lstclear(&new_list, del);
+			if (del)
+				del(new_content);
+			ft_lstclear(&head, del);
 			return (NULL);
 		}
-		ft_lstadd_back(&new_list, new_node);
+		*tail = new_node;
+		tail = &new_node->next;
 		lst = lst->next;
 	}
-	return (new_list);
+	return (head);
 }

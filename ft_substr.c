@@ -6,7 +6,7 @@
 /*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:08:31 by ramarque          #+#    #+#             */
-/*   Updated: 2026/12/11 02:11:36 by ramarque         ###   ########.fr       */
+/*   Updated: 2026/12/11 02:26:51 by ramarque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,23 +29,4 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 		return (NULL);
 	ft_strlcpy(substr, s + start, len + 1);
 	return (substr);
-}
-
-int	main(void)
-{
-	const char		*s = "Hello, World!";
-	unsigned int	start = 7;
-	size_t			len = 5;
-	char			*result = ft_substr(s, start, len);
-
-	if (result)
-	{
-		printf("Substring: %s\n", result);
-		free(result);
-	}
-	else
-	{
-		printf("Memory allocation failed.\n");
-	}
-	return (0);
 }

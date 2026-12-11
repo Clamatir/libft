@@ -6,16 +6,13 @@
 #    By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/29 14:26:15 by ramarque          #+#    #+#              #
-#    Updated: 2026/12/10 22:30:14 by ramarque         ###   ########.fr        #
+#    Updated: 2026/12/11 03:28:01 by ramarque         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = libft.a
-PATH_SRC = ./srcs/
-HEADER = ./includes/
 CC = cc
 FLAGS = -Wall -Werror -Wextra
-OPTIONS = -c -I $(HEADER)
 SRC = ft_isprint.c \
 ft_isalpha.c \
 ft_strmapi.c \
@@ -30,14 +27,12 @@ ft_striteri.c \
 ft_memchr.c \
 ft_strrchr.c \
 ft_putchar_fd.c \
-ft_bzero.o
 ft_isdigit.c \
 ft_bzero.c \
 ft_memcmp.c \
 ft_toupper.c \
 ft_strjoin.c \
 ft_atoi.c \
-ft_atoi.o
 ft_strnstr.c \
 ft_strncmp.c \
 ft_strtrim.c \
@@ -69,8 +64,7 @@ all: $(NAME)
 	$(CC) $(FLAGS) $(OPTIONS) $< -o $@
 
 $(NAME): $(OBJ)
-	ar rc $(NAME) $(OBJ)
-	ranlib $(NAME)
+	ar rcs $(NAME) $(OBJ)
 
 clean:
 	rm -f $(OBJ)
