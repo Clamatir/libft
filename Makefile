@@ -6,7 +6,7 @@
 #    By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/29 14:26:15 by ramarque          #+#    #+#              #
-#    Updated: 2026/12/11 04:19:21 by ramarque         ###   ########.fr        #
+#    Updated: 2026/12/11 04:25:14 by ramarque         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -61,7 +61,7 @@ OBJ = $(SRC:.c=.o)
 all: $(NAME)
 
 %.o: %.c libft.h
-	$(CC) $(FLAGS) $< -o $@
+	$(CC) $(FLAGS) -c $< -o $@
 
 $(NAME): $(OBJ)
 	ar rcs $(NAME) $(OBJ)
@@ -73,3 +73,5 @@ fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
+
+.PHONY: all clean fclean re
