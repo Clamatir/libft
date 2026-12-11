@@ -6,7 +6,7 @@
 /*   By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 02:45:09 by ramarque          #+#    #+#             */
-/*   Updated: 2026/12/11 04:07:10 by ramarque         ###   ########.fr       */
+/*   Updated: 2026/12/11 04:32:11 by ramarque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,23 +82,3 @@ char	**ft_split(char const *s, char c)
 		return (NULL);
 	return (fill(result, s, c));
 }
-/*
-#include <stdio.h>
-int main(int argc, char **argv)
-{
-if (argc != 3)
-{
-printf("Usage: %s <string> <char>\n", argv[0]);
-return 1;
-}
-
-char **result = ft_split(argv[1], *argv[2]);
-if (!result)
-return 1;
-
-printf("char: '%c'\n", *argv[2]);
-for (int i = 0; result[i] != NULL; i++)
-printf("word %d: %s\n", i + 1, result[i]);
-return 0;
-}
-*/

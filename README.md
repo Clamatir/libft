@@ -81,7 +81,7 @@ norminette libft.h ft_*.c
 
 ## Library description
 
-All declarations live in `libft.h`, which includes `<stdlib.h>`, `<stddef.h>`, `<unistd.h>` and `<limits.h>`.
+All declarations live in `libft.h`, which includes `<stdlib.h>` and `<unistd.h>`
 
 ### Part 1: Libc functions
 
