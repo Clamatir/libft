@@ -6,7 +6,7 @@
 #    By: ramarque <ramarque@student.42lisboa.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/29 14:26:15 by ramarque          #+#    #+#              #
-#    Updated: 2026/12/11 03:28:01 by ramarque         ###   ########.fr        #
+#    Updated: 2026/12/11 04:19:21 by ramarque         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -60,8 +60,8 @@ OBJ = $(SRC:.c=.o)
 
 all: $(NAME)
 
-%.o: %.c
-	$(CC) $(FLAGS) $(OPTIONS) $< -o $@
+%.o: %.c libft.h
+	$(CC) $(FLAGS) $< -o $@
 
 $(NAME): $(OBJ)
 	ar rcs $(NAME) $(OBJ)
